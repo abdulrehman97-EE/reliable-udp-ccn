@@ -26,7 +26,7 @@ The protocol follows a strictly defined handshake and transfer sequence:
     * **NACK:** Sent if a gap in sequence numbers is detected (e.g., received 1, 3 -> NACK 2).
 4.  **Teardown:** Sender transmits `FIN` to close the connection.
 
-## 📂 Code Structure
+## Code Structure
 * `sender.py`: Implements the client-side logic. Breaks files into 500-byte chunks, attaches sequence headers, and handles retransmission requests.
 * `receiver.py`: Implements the server-side logic. buffers incoming packets, reorders them based on sequence ID, and writes the reconstructed file to disk.
 
